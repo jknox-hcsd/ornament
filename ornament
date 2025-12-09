@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onshape Lab: Holiday Ornament</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .step-card { transition: all 0.3s ease; }
+        .step-card:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        .timestamp { background-color: #EEF2FF; color: #4F46E5; padding: 2px 8px; border-radius: 4px; font-weight: 600; font-size: 0.85rem; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-5xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl font-bold tracking-tight">Onshape Lab: Holiday Ornament</h1>
+                <p class="text-indigo-200 text-sm">High School Engineering & Design</p>
+            </div>
+            <a href="https://youtu.be/62QRXVHwX5A" target="_blank" class="bg-white text-indigo-600 px-4 py-2 rounded-lg font-bold hover:bg-indigo-50 transition flex items-center gap-2">
+                <i class="fab fa-youtube"></i> Watch Video
+            </a>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+
+        <!-- Sidebar Navigation -->
+        <aside class="md:col-span-3 hidden md:block">
+            <div class="sticky top-24 space-y-2">
+                <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Workflow</p>
+                <a href="#setup" class="block px-3 py-2 rounded hover:bg-gray-200 text-sm font-medium text-gray-600">1. Setup & Base Curve</a>
+                <a href="#surface" class="block px-3 py-2 rounded hover:bg-gray-200 text-sm font-medium text-gray-600">2. Surface Revolve</a>
+                <a href="#helix" class="block px-3 py-2 rounded hover:bg-gray-200 text-sm font-medium text-gray-600">3. The Helix Path</a>
+                <a href="#intersection" class="block px-3 py-2 rounded hover:bg-gray-200 text-sm font-medium text-gray-600">4. Intersection Curve</a>
+                <a href="#loft" class="block px-3 py-2 rounded hover:bg-gray-200 text-sm font-medium text-gray-600">5. Lofting the Solid</a>
+                <a href="#pattern" class="block px-3 py-2 rounded hover:bg-gray-200 text-sm font-medium text-gray-600">6. Pattern & Finish</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="md:col-span-9 space-y-12">
+
+            <!-- Intro Section -->
+            <section class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">
+                <h2 class="text-2xl font-bold mb-4">Project Overview</h2>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    In this lab, you will create a complex organic shape using <strong>Surface Modeling</strong> techniques. 
+                    Instead of building a solid block immediately, we will create two invisible surfaces and use their 
+                    <strong>intersection</strong> to define a complex 3D path. This is a professional technique used in automotive and ergonomic product design.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <i class="fas fa-bezier-curve text-blue-500 mb-2 text-xl"></i>
+                        <h3 class="font-bold text-sm">New Skill</h3>
+                        <p class="text-xs text-gray-600">Intersection Curves</p>
+                    </div>
+                    <div class="bg-green-50 p-4 rounded-xl border border-green-100">
+                        <i class="fas fa-layer-group text-green-500 mb-2 text-xl"></i>
+                        <h3 class="font-bold text-sm">Tool Focus</h3>
+                        <p class="text-xs text-gray-600">Surface vs. Solid</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-xl border border-purple-100">
+                        <i class="fas fa-shapes text-purple-500 mb-2 text-xl"></i>
+                        <h3 class="font-bold text-sm">Geometry</h3>
+                        <p class="text-xs text-gray-600">Helical Sweeps</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 1: Base Curve -->
+            <section id="setup" class="step-card bg-white rounded-2xl p-6 shadow-sm border border-gray-200 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">1. The Master Sketch</h3>
+                    <span class="timestamp">00:00 - 01:40</span>
+                </div>
+                <p class="text-gray-600 mb-4">We are drawing the "spine" of the ornament. This requires two specific arcs connected smoothly.</p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-sm text-indigo-600 mb-2">Step-by-Step Drawing</h4>
+                        <ol class="list-decimal list-inside text-sm text-gray-600 space-y-2">
+                            <li>Start a sketch on the <strong>Front Plane</strong>.</li>
+                            <li>Draw a vertical <strong>Construction Line</strong> starting from the Origin going up.</li>
+                            <li>Select <strong>Center Point Arc</strong>. Click on the construction line (above origin) as the center, then draw an arc curving outward.</li>
+                            <li>Select <strong>Tangent Arc</strong>. Click the end of your first arc and draw a second arc curving back inward.</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="bg-gray-50 rounded-lg p-5 border border-gray-200">
+                        <h4 class="text-sm font-bold text-gray-500 uppercase tracking-wide mb-3">Critical Dimensions</h4>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-center gap-3">
+                                <input type="checkbox" class="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500">
+                                <span><strong>144° Angle:</strong> Angle of the top arc's sector.</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <input type="checkbox" class="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500">
+                                <span><strong>R36 mm:</strong> Radius of the top (Center Point) arc.</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <input type="checkbox" class="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500">
+                                <span><strong>R66 mm:</strong> Radius of the bottom (Tangent) arc.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-4 p-4 bg-blue-50 border-l-4 border-blue-400 text-sm text-blue-800">
+                    <i class="fas fa-info-circle mr-2"></i><strong>Constraint Check:</strong> Ensure the connection point between the two arcs has a <strong>Tangent Constraint</strong> (it should appear automatically if you used the Tangent Arc tool). The bottom endpoint does not need to touch the center axis yet.
+                </div>
+            </section>
+
+            <!-- Step 2: Surface Revolve -->
+            <section id="surface" class="step-card bg-white rounded-2xl p-6 shadow-sm border border-gray-200 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">2. Surface Revolve</h3>
+                    <span class="timestamp">01:40 - 02:00</span>
+                </div>
+                <p class="text-gray-600 mb-4">Create a 3D surface from your sketch. Note that we are creating a <em>Surface</em>, not a Solid.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <h4 class="font-bold text-sm mb-2">Instructions</h4>
+                        <ol class="list-decimal list-inside text-sm text-gray-600 space-y-2">
+                            <li>Select the <strong>Revolve</strong> tool.</li>
+                            <li>Toggle the option from "Solid" to <strong>"Surface"</strong>.</li>
+                            <li>Select your sketch curves as the faces.</li>
+                            <li>Select the vertical construction line as the <strong>Revolve Axis</strong>.</li>
+                        </ol>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-indigo-800 text-sm mb-2"><i class="fas fa-lightbulb mr-2"></i>Engineering Insight</h4>
+                        <p class="text-xs text-indigo-700 leading-relaxed">
+                            Why a surface? We aren't building the final object yet. We are building a "scaffold" or reference geometry that defines the outer boundary of our shape.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Helix -->
+            <section id="helix" class="step-card bg-white rounded-2xl p-6 shadow-sm border border-gray-200 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">3. The Helix & Sweep</h3>
+                    <span class="timestamp">02:00 - 03:40</span>
+                </div>
+                <p class="text-gray-600 mb-4">Now we create the spiral motion. This requires a few setups.</p>
+
+                <div class="space-y-4">
+                    <!-- Sub Step A -->
+                    <div class="border-b border-gray-100 pb-4">
+                        <h4 class="font-bold text-gray-800 text-sm">A. Plane Setup</h4>
+                        <p class="text-sm text-gray-600 mt-1">Create an Offset Plane from the Top Plane. <br>Offset Distance: <strong>90.9mm</strong> (This matches the height of your vertex).</p>
+                    </div>
+                    
+                    <!-- Sub Step B -->
+                    <div class="border-b border-gray-100 pb-4">
+                        <h4 class="font-bold text-gray-800 text-sm">B. The Helix</h4>
+                        <p class="text-sm text-gray-600 mt-1">Use the <strong>Helix</strong> tool on the central axis.</p>
+                        <ul class="list-disc list-inside text-sm text-gray-600 mt-2 ml-2">
+                            <li>Revolutions: <strong>0.6</strong></li>
+                            <li>Height: <strong>92mm</strong> (Start Angle: 0)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Sub Step C -->
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm">C. The Swept Surface</h4>
+                        <p class="text-sm text-gray-600 mt-1">Draw a line (66mm) on the bottom plane. Use <strong>Surface Sweep</strong> to drag this line along your Helix path. You should now have a twisted ribbon looking surface.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Intersection -->
+            <section id="intersection" class="step-card bg-white rounded-2xl p-6 shadow-sm border border-gray-200 relative overflow-hidden ring-2 ring-indigo-50">
+                <div class="absolute top-0 left-0 w-2 h-full bg-indigo-600"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-indigo-700">4. The Intersection Curve (Magic Step)</h3>
+                    <span class="timestamp">03:40 - 04:20</span>
+                </div>
+                <p class="text-gray-600 mb-4">This is where the magic happens. We have a bulb surface (Step 2) and a twisted ribbon surface (Step 3). Where they touch is our perfect 3D curve.</p>
+                
+                <div class="bg-gray-800 text-gray-200 p-5 rounded-lg shadow-inner">
+                    <h4 class="text-sm font-bold text-white mb-2"><i class="fas fa-terminal mr-2"></i>Tool Command</h4>
+                    <p class="text-sm font-mono mb-2">> Search Tool: "Intersection Curve"</p>
+                    <p class="text-sm font-mono mb-2">> Group 1: Select Surface Revolve 1</p>
+                    <p class="text-sm font-mono">> Group 2: Select Surface Sweep 1</p>
+                </div>
+                <div class="mt-4 text-sm text-gray-600">
+                    <em>Once you have the curve, <strong>Hide</strong> your two surfaces. You should just see a floating 3D line.</em>
+                </div>
+            </section>
+
+             <!-- Step 5: Loft -->
+             <section id="loft" class="step-card bg-white rounded-2xl p-6 shadow-sm border border-gray-200 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">5. Lofting the Solid</h3>
+                    <span class="timestamp">04:20 - 06:40</span>
+                </div>
+                <p class="text-gray-600 mb-4">Now we put flesh on the bones. We need a shape at the start and end of our curve.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="font-bold text-indigo-600 text-sm mb-2">Profile 1 (Bottom)</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li><strong>Plane:</strong> Create plane "Curve Point" at bottom end.</li>
+                            <li><strong>Sketch:</strong> Circle (Diameter 2.8mm).</li>
+                            <li><strong>Constraint:</strong> PIERCE the center of the circle to the curve.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-indigo-600 text-sm mb-2">Profile 2 (Top)</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li><strong>Plane:</strong> Create plane "Curve Point" at top end.</li>
+                            <li><strong>Sketch:</strong> Polygon (Triangle, 3 sides).</li>
+                            <li><strong>Dimension:</strong> 3.7mm inscribed circle.</li>
+                            <li><strong>Constraint:</strong> PIERCE triangle center to curve.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="mt-6 border-t pt-4">
+                    <p class="text-sm font-medium">Final Action: Use <strong>Solid Loft</strong>. Select the Circle and Triangle as profiles, and your Intersection Curve as the <strong>Path</strong>.</p>
+                </div>
+            </section>
+
+             <!-- Step 6: Finish -->
+             <section id="pattern" class="step-card bg-white rounded-2xl p-6 shadow-sm border border-gray-200 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-2 h-full bg-indigo-500"></div>
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold text-gray-800">6. Pattern & Details</h3>
+                    <span class="timestamp">07:10 - End</span>
+                </div>
+                <p class="text-gray-600 mb-4">You have one twisted strand. Let's make it an ornament.</p>
+                
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3 bg-gray-50 p-3 rounded">
+                        <span class="bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">1</span>
+                        <div>
+                            <h4 class="text-sm font-bold">Fillet</h4>
+                            <p class="text-xs text-gray-600">Add a <strong>0.8mm fillet</strong> to the sharp edges of your loft.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3 bg-gray-50 p-3 rounded">
+                        <span class="bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">2</span>
+                        <div>
+                            <h4 class="text-sm font-bold">Circular Pattern</h4>
+                            <p class="text-xs text-gray-600">Pattern "Part 1". Axis: Center Axis. Count: <strong>12</strong>.</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3 bg-gray-50 p-3 rounded">
+                        <span class="bg-indigo-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs flex-shrink-0 mt-0.5">3</span>
+                        <div>
+                            <h4 class="text-sm font-bold">The Eyelet</h4>
+                            <p class="text-xs text-gray-600">Create a Revolve at the top for the hook. (See 07:30 for specific sketch details).</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-8 mt-12">
+        <div class="max-w-5xl mx-auto px-6 text-center">
+            <p class="mb-2">Created for Education | Based on CADemist Tutorial</p>
+            <p class="text-xs">Always verify dimensions with your specific manufacturing requirements (3D Printing constraints).</p>
+        </div>
+    </footer>
+
+</body>
+</html>
